@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5ee6a8">
+<link rel="manifest" href="manifest.webmanifest">
+<title>个人理财规划专家系统 · SOLCAT</title>
+<style>
+:root{--accent:#5ee6a8;--accent2:#5eb8ff;--bg1:#06191a;--bg2:#0b1026;
+  --card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12);--txt:#e8f0f2;--muted:#9db1b8;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--txt);background:radial-gradient(900px 500px at 10% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 65%),
+  radial-gradient(800px 500px at 110% 10%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 60%),
+  linear-gradient(145deg,var(--bg1),var(--bg2));background-attachment:fixed;line-height:1.65;padding:22px 16px 50px}
+.wrap{max-width:1220px;margin:0 auto}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.logo{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07131a;box-shadow:0 8px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
+h1{font-size:clamp(20px,3.4vw,31px);letter-spacing:.5px;line-height:1.25}
+h1 small{display:block;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:1.2px;margin-top:3px}
+.badges{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted)}
+.badge b{color:var(--accent)}
+.disclaimer{border:1px solid rgba(255,170,80,.35);background:rgba(255,150,60,.08);color:#ffd7a8;
+  padding:10px 14px;border-radius:13px;font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.22)}
+.card+.card{margin-top:18px}
+.card h2{font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(var(--accent),var(--accent2))}
+.hint{font-size:12px;color:var(--muted);margin-bottom:14px}
+.group{margin-bottom:16px}
+.group>label{display:block;font-size:13px;font-weight:600;margin-bottom:8px;color:#d9e6e8}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--txt);padding:6px 11px;
+  border-radius:10px;font-size:13px;cursor:pointer;user-select:none;transition:.18s;line-height:1.4}
+.chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+.chip.on{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 32%,transparent),color-mix(in srgb,var(--accent2) 28%,transparent));
+  border-color:var(--accent);color:#fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent) inset}
+select,input[type=number],input[type=text]{width:100%;background:rgba(5,12,18,.55);color:var(--txt);
+  border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:14px;outline:none;transition:.18s}
+select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.actions{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+button{font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border-radius:12px;padding:11px 20px;transition:.2s;border:1px solid var(--line)}
+.btn-main{border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#07131a;flex:1;min-width:150px;
+  box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 26%,transparent)}
+.btn-main:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--accent)}
+.empty{color:var(--muted);text-align:center;padding:52px 16px;font-size:14px}
+.empty .big{font-size:42px;display:block;margin-bottom:10px;opacity:.6}
+.primary{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+  border-radius:18px;padding:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,transparent),rgba(255,255,255,.03));margin-bottom:16px}
+.primary .tag{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700}
+.primary .name{font-size:25px;font-weight:800;margin:5px 0 10px;word-break:break-word}
+.primary .pct{position:absolute;right:18px;top:16px;font-size:30px;font-weight:800;color:var(--accent)}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.level{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 13px;border-radius:999px;
+  font-size:13px;font-weight:700;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.level.urgent{background:rgba(255,80,80,.14);border-color:rgba(255,90,90,.5);color:#ffb3b3}
+.level.mid{background:rgba(255,175,60,.12);border-color:rgba(255,175,60,.4);color:#ffd39a}
+.level.low{background:rgba(80,220,150,.12);border-color:rgba(80,220,150,.4);color:#a8f0c9}
+.level.egg{background:linear-gradient(90deg,rgba(255,120,220,.2),rgba(120,180,255,.2));border-color:#d69bff;color:#f3d9ff}
+h3.sec{font-size:13px;letter-spacing:1px;color:var(--muted);margin:20px 0 10px;text-transform:uppercase}
+.cand{display:flex;flex-direction:column;gap:9px}
+.cand .item{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cand .top{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:7px}
+.cand .top b{font-weight:600}
+.cand .top span{color:var(--accent);font-variant-numeric:tabular-nums}
+.advice{list-style:none;display:flex;flex-direction:column;gap:9px}
+.advice li{position:relative;padding:9px 12px 9px 32px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;font-size:13px}
+.advice li::before{content:"→";position:absolute;left:12px;top:9px;color:var(--accent);font-weight:800}
+.advice li em{display:block;font-style:normal;color:var(--muted);font-size:11px;margin-top:2px}
+.timeline{position:relative;padding-left:22px;max-height:330px;overflow:auto}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2),transparent)}
+.tl{position:relative;font-size:12px;color:#c7d6d9;padding:5px 0 5px 4px;word-break:break-word}
+.tl::before{content:"";position:absolute;left:-20px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent2) 22%,transparent)}
+.tl .k{display:inline-block;min-width:62px;font-size:10px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.08);color:var(--accent);margin-right:6px;text-align:center}
+.tl.fire .k{background:rgba(255,170,60,.18);color:#ffc987}
+.tl.assert .k{background:rgba(80,220,150,.15);color:#8ff0bd}
+.tl.merge .k,.tl.override .k{background:rgba(100,190,255,.15);color:#9fd4ff}
+.rulebox{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:7px}
+.ruleline{padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:12px}
+.ruleline .rh{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ruleline b{color:var(--accent)}
+.ruleline .cf{font-size:11px;color:#ffd39a;font-variant-numeric:tabular-nums}
+.ruleline .cond{color:var(--muted);font-size:11px;margin-top:3px;word-break:break-word}
+.dev{display:none;border-color:#d69bff;background:rgba(180,90,255,.07)}
+body.devon .dev{display:block;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dev pre{white-space:pre-wrap;font-size:11px;color:#e7c8ff;max-height:220px;overflow:auto;margin:8px 0}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;line-height:1.9}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:linear-gradient(135deg,#b06bff,#6bb8ff);
+  color:#0b0518;font-weight:700;padding:11px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:.35s;z-index:99;box-shadow:0 12px 35px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">◆</div>
+  <div><h1>个人理财规划专家系统<small>SOLCAT EXPERT SYSTEMS · financial-expert</small></h1></div>
+  <div class="badges"><span class="badge">引擎 <b>v2.1</b></span><span class="badge">规则 <b id="ruleCount">0</b> 条</span><span class="badge">正向链 + 反向链</span></div>
+</header>
+<div class="disclaimer">⚠ 本系统仅供理财科普与娱乐演示，不构成投资建议或收益承诺。投资有风险，入市需谨慎；任何决策请结合自身情况并咨询持牌专业人士。</div>
+<div class="grid">
+  <div>
+    <section class="card">
+      <h2>事实录入</h2>
+      <div class="hint">选择年龄、收入区间、负债、风险偏好、理财目标与投资期限，点击「开始推理」查看资产配置建议、产品类别与风险提示。</div>
+      <div id="form"></div>
+      <div class="actions">
+        <button class="btn-main" id="run">⚡ 开始推理</button>
+        <button class="btn-ghost" id="reset">重置</button>
+        <button class="btn-ghost" id="demo">载入示例</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>反向链验证</h2>
+      <div class="hint">选择一个目标结论，看看系统能否根据当前事实证明它。</div>
+      <select id="goal"><option value="">-- 选择目标结论 --</option></select>
+      <div class="actions"><button class="btn-ghost" id="back" style="width:100%">🔍 验证目标</button></div>
+      <div id="backOut" class="hint" style="margin-top:10px"></div>
+    </section>
+    <section class="card">
+      <h2>知识库浏览</h2>
+      <div class="hint">全部产生式规则一览：IF 条件 → THEN 结论（点击「展开/收起全部规则」查看完整条件）。</div>
+      <div class="actions"><button class="btn-ghost" id="toggleRules" style="width:100%">展开全部规则</button></div>
+      <div id="rulebox" class="rulebox" style="margin-top:12px"></div>
+    </section>
+  </div>
+  <div>
+    <section class="card">
+      <h2>推理结论</h2>
+      <div id="out"><div class="empty"><span class="big">◇</span>等待输入事实后开始推理…</div></div>
+    </section>
+    <section class="card dev" id="dev">
+      <h2>🔧 开发者模式（Konami 解锁）</h2>
+      <div class="hint">彩蛋口令：<b>solcat财富密码</b>　也可在上方「特殊关键词」中直接输入。</div>
+      <pre>  ____             _   _       _   _
+ / ___|  ___  _ __| |_(_) __ _| |_| |__
+ \___ \ / _ \| '__| __| |/ _` | __| '_ \
+  ___) | (_) | |  | |_| | (_| | |_| | | |
+ |____/ \___/|_|   \__|_|\__,_|\__|_| |_|
+
+        SOLCAT EXPERT SYSTEMS LAB  ::  v2.1
+        "推理，是一件很酷的事。"</pre>
+      <div id="devRules"></div>
+    </section>
+  </div>
+</div>
+<footer>个人理财规划专家系统 · 由 SOLCAT 专家系统内核驱动<br>隐藏秘籍：<b>↑ ↑ ↓ ↓ ← → ← → B A</b>　·　彩蛋关键词：<b>solcat财富密码</b>　·　控制台留有署名</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>/* ===================================================================
+ * SOLCAT Expert Engine — 浏览器版专家系统推理内核 v2.1
+ * 忠实移植自 Python core.py：正向链/反向链、MYCIN CF、冲突消解、解释追踪
+ * 零依赖，可直接 <script src> 或内联。全局导出 ExpertEngine / EE。
+ * =================================================================== */
+(function (global) {
+  'use strict';
+
+  // ---------- CF 代数（MYCIN）----------
+  const CF = {
+    combine(a, b) {
+      if (a >= 0 && b >= 0) return a + b - a * b;
+      if (a < 0 && b < 0) return a + b + a * b;
+      const denom = 1 - Math.min(Math.abs(a), Math.abs(b));
+      return denom === 0 ? 0 : (a + b) / denom;
+    },
+    repeat(cf, n) {
+      // n 条独立证据支持同一结论
+      let r = 0;
+      for (let i = 0; i < n; i++) r = CF.combine(r, cf);
+      return r;
+    },
+    conjunction(...cfs) { return cfs.length ? Math.min(...cfs) : 0; },
+    disjunction(...cfs) { return cfs.length ? Math.max(...cfs) : 0; }
+  };
+
+  // ---------- 操作符 ----------
+  const OP = {
+    EQ: '==', NE: '!=', GT: '>', GE: '>=', LT: '<', LE: '<=',
+    IN: 'in', CONTAINS: 'contains', MATCH: 'match', TRUE: 'true'
+  };
+
+  function compareOp(v, op, target) {
+    try {
+      switch (op) {
+        case OP.EQ: return v === target;
+        case OP.NE: return v !== target;
+        case OP.GT: return v > target;
+        case OP.GE: return v >= target;
+        case OP.LT: return v < target;
+        case OP.LE: return v <= target;
+        case OP.IN: return Array.isArray(target) && target.includes(v);
+        case OP.CONTAINS: return (typeof v === 'string' || Array.isArray(v)) && v.includes(target);
+        case OP.MATCH: return new RegExp(target).test(String(v));
+        case OP.TRUE: return !!v;
+        default: return v === target;
+      }
+    } catch (e) { return false; }
+  }
+
+  // ---------- Fact ----------
+  class Fact {
+    constructor(key, value = true, cf = 1.0, source = 'user') {
+      this.key = key;
+      this.value = value;
+      this.cf = Math.max(-1, Math.min(1, Number(cf)));
+      this.source = source;
+      this.timestamp = Date.now();
+    }
+    condition(key, op, target) { return this.key === key && compareOp(this.value, op, target); }
+  }
+
+  // ---------- Condition / Action / Rule ----------
+  // cond(key, op, value, {required, negate})  —— op 用 OP 常量或字符串
+  function cond(key, op, value, opt = {}) {
+    return { key, op: op || OP.EQ, value: value === undefined ? true : value,
+             required: opt.required !== false, negate: !!opt.negate };
+  }
+  function act(key, value = true, cf = 1.0, type = 'assert') {
+    return { key, value, cf, type };
+  }
+  // rule(id, name, conditions, actions, {cf, priority, desc, tags})
+  function rule(id, name, conditions, actions, opt = {}) {
+    return { id, name: name || '', conditions, actions,
+             cf: opt.cf === undefined ? 1.0 : opt.cf,
+             priority: opt.priority || 0, description: opt.desc || '',
+             tags: opt.tags || [], enabled: opt.enabled !== false,
+             _sigs: new Set() };
+  }
+
+  function condEvaluate(c, facts) {
+    let best = 0;
+    for (const f of facts) {
+      if (f.condition(c.key, c.op, c.value)) {
+        const hit = Math.abs(f.cf);
+        if (hit > best) best = hit;
+      }
+    }
+    let ok = best > 0;
+    if (c.negate) ok = !ok;
+    return [ok, ok ? best : 0];
+  }
+
+  function ruleEvaluate(r, facts) {
+    const cfs = [];
+    for (const c of r.conditions) {
+      const [ok, cf] = condEvaluate(c, facts);
+      if (c.required && !ok) return [false, 0];
+      if (ok) cfs.push(cf);
+    }
+    return cfs.length ? [true, Math.min(...cfs)] : [false, 0];
+  }
+
+  // ---------- Explanation ----------
+  class Explanation {
+    constructor() { this.steps = []; this._n = 0; }
+    log(kind, message, ruleId = null, detail = {}) {
+      this.steps.push({ step: ++this._n, kind, rule_id: ruleId, message, detail, timestamp: Date.now() });
+    }
+    why(key) {
+      const out = [`=== 为什么得到「${key}」 ===`];
+      const hits = this.steps.filter(s => s.message.includes(key) || JSON.stringify(s.detail).includes(key));
+      if (!hits.length) return out.concat(['  (无相关步骤)']);
+      return out.concat(hits.map(s => `  步骤${s.step} [${s.kind}] ${s.message}`));
+    }
+    how(ruleId) {
+      const out = [`=== 规则 ${ruleId} 触发记录 ===`];
+      const hits = this.steps.filter(s => s.rule_id === ruleId);
+      return out.concat(hits.length ? hits.map(s => `  步骤${s.step} ${s.message}`) : ['  (未触发)']);
+    }
+    timeline() { return this.steps.map(s => `${String(s.step).padStart(3)}. [${s.kind.padEnd(8)}] ${s.message}`); }
+  }
+
+  // ---------- KnowledgeBase ----------
+  class KnowledgeBase {
+    constructor(name = '未命名知识库', description = '') {
+      this.name = name; this.description = description;
+      this.version = '2.1'; this.author = 'SOLCAT Expert Systems Lab';
+      this.rules = []; this.egg = null; this.meta = {};
+    }
+    add(r) { this.rules.push(r); return this; }
+    get length() { return this.rules.length; }
+    toJSON() {
+      return JSON.stringify({
+        name: this.name, description: this.description, version: this.version,
+        author: this.author, egg: this.egg, meta: this.meta,
+        rules: this.rules.map(r => ({
+          id: r.id, name: r.name, cf: r.cf, priority: r.priority,
+          description: r.description, tags: r.tags, enabled: r.enabled,
+          conditions: r.conditions, actions: r.actions
+        }))
+      }, null, 2);
+    }
+    static fromJSON(s) {
+      const d = typeof s === 'string' ? JSON.parse(s) : s;
+      const kb = new KnowledgeBase(d.name, d.description);
+      kb.version = d.version || '2.1'; kb.author = d.author || '';
+      kb.egg = d.egg || null; kb.meta = d.meta || {};
+      (d.rules || []).forEach(r => kb.add(rule(r.id, r.name, r.conditions || [], r.actions || [], r)));
+      return kb;
+    }
+  }
+
+  // ---------- InferenceEngine ----------
+  class InferenceEngine {
+    constructor(kb = new KnowledgeBase(), opt = {}) {
+      this.kb = kb;
+      this.strategy = opt.strategy || 'priority'; // priority/recency/specificity/random
+      this.maxIterations = opt.maxIterations || 100;
+      this.explanation = new Explanation();
+      this.reset();
+    }
+    reset() {
+      this.explanation = new Explanation();
+      this.kb.rules.forEach(r => r._sigs = new Set());
+    }
+    _assert(wm, fact, source) {
+      const key = fact.key;
+      if (!wm.has(key)) {
+        const f = new Fact(key, fact.value, fact.cf, source || fact.source || 'user');
+        wm.set(key, f);
+        this.explanation.log('assert', `写入事实「${key}」= ${JSON.stringify(f.value)} (CF=${f.cf.toFixed(2)})`, null, { key, value: f.value, cf: f.cf });
+        return true;
+      }
+      const old = wm.get(key);
+      // 同值：合并 CF；不同值：CF 高者覆盖
+      if (JSON.stringify(old.value) === JSON.stringify(fact.value)) {
+        const merged = CF.combine(old.cf, fact.cf);
+        const changed = Math.abs(merged - old.cf) > 1e-6;
+        old.cf = merged;
+        if (changed) this.explanation.log('merge', `合并证据「${key}」CF→${merged.toFixed(2)}`, null, { key, cf: merged });
+        return changed;
+      }
+      if (fact.cf > old.cf) {
+        wm.set(key, new Fact(key, fact.value, fact.cf, source || fact.source || 'rule'));
+        this.explanation.log('override', `事实「${key}」被更高置信度结论覆盖`, null, { key, cf: fact.cf });
+        return true;
+      }
+      return false;
+    }
+    _signature(r, wm) {
+      return r.conditions.map(c => {
+        const f = wm.get(c.key);
+        return f ? `${c.key}:${JSON.stringify(f.value)}` : `${c.key}:none`;
+      }).join('|');
+    }
+    _score(r, wm, condCf, it) {
+      switch (this.strategy) {
+        case 'specificity': return r.conditions.length * 100 + condCf;
+        case 'recency': {
+          const f = wm.get(r.conditions[0] && r.conditions[0].key);
+          return f ? f.timestamp : it;
+        }
+        case 'random': return Math.random();
+        default: return (r.priority || 0) * 1000 + condCf * 10 + (100 - it);
+      }
+    }
+    _fire(r, condCf, wm, it) {
+      this.explanation.log('fire', `触发规则 [${r.id}] ${r.name} (条件CF=${condCf.toFixed(2)})`, r.id, { rule: r.id });
+      let produced = false;
+      for (const a of r.actions) {
+        const strength = Math.min(Math.abs(condCf), 1) * Math.abs(r.cf) * Math.abs(a.cf === undefined ? 1 : a.cf);
+        if (a.type === 'recommend' || a.type === 'advice') {
+          // 建议类：追加而非覆盖
+          const recKey = `${a.key}#${r.id}`;
+          if (this._assert(wm, new Fact(recKey, a.value, strength, 'rule:' + r.id), 'rule')) produced = true;
+        } else {
+          if (this._assert(wm, new Fact(a.key, a.value, strength, 'rule:' + r.id), 'rule')) produced = true;
+        }
+      }
+      return produced;
+    }
+    forward(facts = [], goalKey = null) {
+      this.reset();
+      const wm = new Map();
+      (facts || []).forEach(f => this._assert(wm, f instanceof Fact ? f : new Fact(f.key, f.value, f.cf, f.source), 'user'));
+      this.explanation.log('start', `正向链推理开始（初始事实 ${wm.size}，规则 ${this.kb.rules.length}，策略 ${this.strategy}）`);
+      for (let it = 1; it <= this.maxIterations; it++) {
+        const agenda = [];
+        for (const r of this.kb.rules) {
+          if (!r.enabled) continue;
+          const [ok, condCf] = ruleEvaluate(r, Array.from(wm.values()));
+          if (!ok || condCf <= 0) continue;
+          const sig = this._signature(r, wm);
+          if (r._sigs.has(sig)) continue;
+          agenda.push([this._score(r, wm, condCf, it), r, condCf]);
+        }
+        if (!agenda.length) { this.explanation.log('stop', `第 ${it} 轮：无可触发规则，推理结束`); break; }
+        agenda.sort((a, b) => b[0] - a[0]);
+        const [, r, condCf] = agenda[0];
+        r._sigs.add(this._signature(r, wm));
+        const produced = this._fire(r, condCf, wm, it);
+        if (!produced) { this.explanation.log('stop', '无新结论，推理收敛'); break; }
+        if (goalKey && wm.has(goalKey)) { this.explanation.log('goal', `目标「${goalKey}」已达成`); break; }
+      }
+      return wm;
+    }
+    backward(goal, facts = []) {
+      this.reset();
+      const wm = new Map();
+      (facts || []).forEach(f => this._assert(wm, f instanceof Fact ? f : new Fact(f.key, f.value, f.cf, f.source), 'user'));
+      const visited = new Set();
+      const prove = (g, depth) => {
+        if (depth > 30 || visited.has(g)) return false;
+        visited.add(g);
+        if (wm.has(g)) return true;
+        // 找结论中含 goal 的规则
+        for (const r of this.kb.rules) {
+          const hit = r.actions.some(a => a.key === g);
+          if (!hit) continue;
+          const ok = r.conditions.every(c => prove(c.key, depth + 1) || wm.has(c.key));
+          if (ok) {
+            this.explanation.log('backward', `反向链证明「${g}」← 规则[${r.id}]`, r.id);
+            this._fire(r, 1.0, wm, depth);
+            return true;
+          }
+        }
+        return false;
+      };
+      const result = prove(goal, 0);
+      this.explanation.log('conclusion', `反向链目标「${goal}」${result ? '可证明' : '无法证明'}`);
+      return { proved: result, wm };
+    }
+    // 便捷：把 Map 转成结论对象（按前缀分组）
+    results(wm) {
+      const out = {};
+      for (const [k, f] of wm) {
+        if (k.includes('#') && ['建议','advice','recommend','description'].some(x => k.includes(x))) continue;
+        out[k] = { value: f.value, cf: Number(f.cf.toFixed(3)), source: f.source };
+      }
+      return out;
+    }
+    // 便捷：提取所有建议
+    advice(wm) {
+      const out = [];
+      for (const [k, f] of wm) {
+        if (k.startsWith('建议') || k.startsWith('advice') || k.startsWith('recommend')) {
+          out.push({ text: f.value, cf: Number(f.cf.toFixed(3)) });
+        }
+      }
+      return out.sort((a, b) => b.cf - a.cf);
+    }
+  }
+
+  // ---------- 导出 ----------
+  const API = { CF, OP, Fact, cond, act, rule, condEvaluate, ruleEvaluate,
+                Explanation, KnowledgeBase, InferenceEngine, version: '2.1' };
+  global.ExpertEngine = API;
+  global.EE = API; // 短别名
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function(){
+  'use strict';
+  if('serviceWorker' in navigator){ window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }); }
+  var RAW = [{"id": "FIN-01", "name": "应急金储备", "cf": 0.92, "level": "保守型", "diag": "应急金规划", "advice": "资产配置：先预留 3-6 个月家庭必要开支作为应急金，以活期/货币基金形式存放。产品类别：现金、货币基金、短债基金。风险提示：应急金首要目标是流动性与安全，不追求高收益，切勿投入股票或长期封闭产品。", "conds": [["理财目标", "contains", "应急金", true, false]], "priority": 22, "desc": "", "egg": null}, {"id": "FIN-02", "name": "低收入月光族储蓄", "cf": 0.85, "level": "稳健型", "diag": "储蓄起步规划", "advice": "资产配置：采用「先储蓄后消费」，每月工资到账即划转 10%-20% 至独立账户。产品类别：银行定存、货币基金、国债逆回购。风险提示：收入有限时优先建立 1 个月应急垫，避免接触信用贷与杠杆。", "conds": [["收入区间", "==", "月薪5千以下", true, false]], "priority": 16, "desc": "", "egg": null}, {"id": "FIN-03", "name": "工薪阶层稳健储蓄", "cf": 0.88, "level": "稳健型", "diag": "工薪家庭储蓄配置", "advice": "资产配置：按 50/30/20 法则分配必要开支、弹性消费与储蓄投资。产品类别：定期存款、债券基金、货币基金。风险提示：保持 6 个月应急金后再考虑权益类资产。", "conds": [["收入区间", "==", "5千-1万", true, false]], "priority": 17, "desc": "", "egg": null}, {"id": "FIN-04", "name": "双职工家庭资产配置", "cf": 0.89, "level": "平衡型", "diag": "双职工家庭配置", "advice": "资产配置：家庭资产按「活钱/保障/稳健/进取」四账户分层，建议权益类占比不超过 (80-年龄)%。产品类别：指数基金、债券基金、保险、货币基金。风险提示：夫妻应就风险偏好达成一致，避免重复投保。", "conds": [["家庭状况", "==", "双职工无子女", true, false]], "priority": 18, "desc": "", "egg": null}, {"id": "FIN-05", "name": "子女教育金规划", "cf": 0.91, "level": "稳健型", "diag": "子女教育金规划", "advice": "资产配置：教育金期限明确、刚性支出，宜采用目标日期基金或「债券+定投指数」组合，临近用款逐年降低权益比例。产品类别：教育金保险、债券基金、指数基金定投。风险提示：切勿挪用应急金或借债投资教育金。", "conds": [["理财目标", "contains", "子女教育", true, false]], "priority": 21, "desc": "", "egg": null}, {"id": "FIN-06", "name": "长期养老储备复利", "cf": 0.93, "level": "平衡型", "diag": "养老储备规划", "advice": "资产配置：距离退休 10 年以上，可提升权益类比例至 50%-70%，利用时间换取复利。产品类别：宽基指数基金、养老目标基金（FOF）、年金险。风险提示：养老投资忌频繁申赎，注意费率对长期收益的侵蚀。", "conds": [["理财目标", "contains", "养老储备", true, false], ["投资期限", "==", "10年以上", true, false]], "priority": 24, "desc": "", "egg": null}, {"id": "FIN-07", "name": "退休人群保守配置", "cf": 0.94, "level": "保守型", "diag": "退休期资产配置", "advice": "资产配置：以本金安全和稳定现金流为核心，权益类比例建议不超过 20%-30%。产品类别：大额存单、国债、货币基金、养老年金。风险提示：警惕以高息为诱饵的非法集资，提防长寿风险与医疗支出。", "conds": [["家庭状况", "==", "退休", true, false]], "priority": 25, "desc": "", "egg": null}, {"id": "FIN-08", "name": "保守型风险偏好", "cf": 0.9, "level": "保守型", "diag": "保守型投资者配置", "advice": "资产配置：固收类占 80% 以上，权益类少量参与。产品类别：国债、银行定存、货币基金、低风险银行理财。风险提示：低风险意味着低预期收益，需接受收益跑输通胀的可能。", "conds": [["风险偏好", "==", "保守型", true, false]], "priority": 20, "desc": "", "egg": null}, {"id": "FIN-09", "name": "稳健型风险偏好", "cf": 0.89, "level": "稳健型", "diag": "稳健型投资者配置", "advice": "资产配置：固收为主、权益为辅，典型比例 7:3。产品类别：债券基金、固收+基金、二级债基、少量指数基金。风险提示：固收+ 并非保本，需关注回撤与信用踩雷风险。", "conds": [["风险偏好", "==", "稳健型", true, false]], "priority": 20, "desc": "", "egg": null}, {"id": "FIN-10", "name": "平衡型风险偏好", "cf": 0.9, "level": "平衡型", "diag": "平衡型投资者配置", "advice": "资产配置：股债均衡，建议 5:5 或 6:4，并坚持定期再平衡。产品类别：沪深300指数基金、中证500指数基金、债券基金、黄金ETF。风险提示：再平衡可平滑波动，但无法消除系统性风险。", "conds": [["风险偏好", "==", "平衡型", true, false]], "priority": 21, "desc": "", "egg": null}, {"id": "FIN-11", "name": "成长型风险偏好", "cf": 0.91, "level": "进取型", "diag": "成长型投资者配置", "advice": "资产配置：权益类占 60%-80%，以宽基指数为核心卫星配置行业主题。产品类别：指数基金、股票型基金、可转债基金。风险提示：需承受 20% 以上阶段性回撤，切勿在暴跌时恐慌性清仓。", "conds": [["风险偏好", "==", "成长型", true, false]], "priority": 22, "desc": "", "egg": null}, {"id": "FIN-12", "name": "进取型风险偏好", "cf": 0.92, "level": "进取型", "diag": "进取型投资者配置", "advice": "资产配置：权益类 80% 以上，可适度使用行业轮动与全球分散。产品类别：股票、行业ETF、QDII基金、可转债。风险提示：高波动伴随高概率亏损，务必用闲钱投资并严格止损。", "conds": [["风险偏好", "==", "进取型", true, false]], "priority": 23, "desc": "", "egg": null}, {"id": "FIN-13", "name": "房贷家庭优先还贷", "cf": 0.9, "level": "债务优先", "diag": "房贷家庭配置", "advice": "资产配置：房贷利率若高于稳健理财收益率，优先提前还贷或缩短年限；保留应急金后再投资。产品类别：货币基金、短债基金。风险提示：提前还贷会损失流动性，需结合收入稳定性判断。", "conds": [["负债情况", "==", "房贷", true, false]], "priority": 22, "desc": "", "egg": null}, {"id": "FIN-14", "name": "车贷与消费贷清偿", "cf": 0.88, "level": "债务优先", "diag": "消费债务清偿规划", "advice": "资产配置：优先偿还高息消费贷与车贷，使用「滚雪球」或「雪崩」法。产品类别：无（以还债为主）。风险提示：严禁以贷养贷，关闭不必要的分期与信用额度。", "conds": [["负债情况", "==", "车贷", true, false]], "priority": 21, "desc": "", "egg": null}, {"id": "FIN-15", "name": "多笔负债整合", "cf": 0.89, "level": "债务优先", "diag": "多笔负债整合规划", "advice": "资产配置：列出全部债务的利率与期限，先还利率最高者，必要时申请低息置换。产品类别：低息消费贷（仅用于置换）。风险提示：警惕债务重组骗局，避免再次新增负债。", "conds": [["负债情况", "==", "多笔负债", true, false]], "priority": 22, "desc": "", "egg": null}, {"id": "FIN-16", "name": "买房首付短期储备", "cf": 0.88, "level": "稳健型", "diag": "购房首付规划", "advice": "资产配置：首付资金 1-3 年内要用，应以保本和流动性为先，不建议投入权益市场。产品类别：定期存款、大额存单、货币基金、短债基金。风险提示：首付比例与贷款政策可能变化，预留额外税费空间。", "conds": [["理财目标", "contains", "买房首付", true, false]], "priority": 20, "desc": "", "egg": null}, {"id": "FIN-17", "name": "短期消费资金管理", "cf": 0.87, "level": "保守型", "diag": "短期资金管理", "advice": "资产配置：随时可能使用的资金放入 T+0 或 T+1 产品，兼顾收益与取用便利。产品类别：货币基金、银行活期+、国债逆回购。风险提示：勿为追求几厘收益牺牲流动性。", "conds": [["投资期限", "==", "1年内", true, false]], "priority": 19, "desc": "", "egg": null}, {"id": "FIN-18", "name": "家庭保障型保险配置", "cf": 0.9, "level": "稳健型", "diag": "家庭保险规划", "advice": "资产配置：先配置医疗险、意外险与定期寿险，再考虑重疾险，保费建议不超过家庭年收入 10%。产品类别：百万医疗险、意外险、定期寿险、重疾险。风险提示：先保障后理财，谨慎对待返还型与分红型产品。", "conds": [["理财目标", "contains", "保险保障", true, false]], "priority": 21, "desc": "", "egg": null}, {"id": "FIN-19", "name": "高收入税务优化", "cf": 0.86, "level": "平衡型", "diag": "高收入税务规划", "advice": "资产配置：在合规前提下利用专项附加扣除、年金与长期投资工具进行税务递延。产品类别：个人养老金账户、企业年金、长期持有基金。风险提示：一切税务安排须合法合规，远离避税黑产。", "conds": [["收入区间", "==", "5万以上", true, false]], "priority": 18, "desc": "", "egg": null}, {"id": "FIN-20", "name": "财富传承规划", "cf": 0.85, "level": "稳健型", "diag": "财富传承规划", "advice": "资产配置：通过遗嘱、保险金信托与终身寿险指定受益人实现有序传承。产品类别：终身寿险、保险金信托、公证遗嘱。风险提示：传承安排涉及复杂法律问题，务必咨询专业律师与税务师。", "conds": [["理财目标", "contains", "财富传承", true, false]], "priority": 18, "desc": "", "egg": null}, {"id": "FIN-21", "name": "短期限流动性优先", "cf": 0.88, "level": "保守型", "diag": "短期投资流动性管理", "advice": "资产配置：投资期限不足 1 年时回避股票与长期债基，以货币工具为主。产品类别：货币基金、同业存单指数基金、短债基金。风险提示：短期波动可能吞噬收益，时间不站在你这边。", "conds": [["投资期限", "==", "1-3年", true, false]], "priority": 18, "desc": "", "egg": null}, {"id": "FIN-22", "name": "投资经验不足先学习", "cf": 0.84, "level": "风险提示", "diag": "投资经验不足提示", "advice": "资产配置：从货币基金与指数基金定投开始，用小额资金积累经验。产品类别：货币基金、宽基指数基金。风险提示：不懂不投，警惕「稳赚不赔」话术与荐股群。", "conds": [["投资经验", "contains", "无投资经验", true, false]], "priority": 16, "desc": "", "egg": null}, {"id": "FIN-23", "name": "青年提高权益比例", "cf": 0.87, "level": "进取型", "diag": "青年长期配置", "advice": "资产配置：年龄 30 岁以下、收入稳定，可适当提高权益类比例至 60%-80%。产品类别：宽基指数基金、指数增强基金、QDII。风险提示：年轻不是盲目冒险的理由，仍需保留应急金。", "conds": [["年龄", "<", 30, true, false]], "priority": 19, "desc": "", "egg": null}, {"id": "FIN-24", "name": "临近退休降低风险", "cf": 0.91, "level": "稳健型", "diag": "中老年风险缓释", "advice": "资产配置：年龄 50 岁以上逐步降低权益比例至 30% 以下，增加稳健现金流资产。产品类别：债券基金、年金险、大额存单。风险提示：避免为追求收益参与高风险投资。", "conds": [["年龄", ">=", 50, true, false]], "priority": 22, "desc": "", "egg": null}, {"id": "FIN-25", "name": "持仓集中度风险", "cf": 0.86, "level": "风险提示", "diag": "资产集中度风险", "advice": "资产配置：单一资产或单一行业占比过高时，应分散至不同资产类别与地区。产品类别：宽基指数基金、债券基金、黄金ETF、QDII。风险提示：分散不能消除系统性风险，但可降低非系统性风险。", "conds": [["投资经验", "contains", "股票", true, false]], "priority": 17, "desc": "", "egg": null}, {"id": "FIN-26", "name": "基金定投微笑曲线", "cf": 0.88, "level": "平衡型", "diag": "基金定投策略", "advice": "资产配置：选定宽基指数基金，按月固定金额投入并在下跌期坚持扣款。产品类别：沪深300/中证500指数基金、红利指数基金。风险提示：定投需 3-5 年以上周期，无法保证盈利。", "conds": [["投资经验", "contains", "基金定投", true, false]], "priority": 19, "desc": "", "egg": null}, {"id": "FIN-27", "name": "风险偏好与期限错配", "cf": 0.87, "level": "风险提示", "diag": "风险期限错配提示", "advice": "资产配置：短期目标不应匹配高风险产品，长期目标也不宜过度保守。产品类别：按期限匹配货币/债券/权益资产。风险提示：错配是个人理财最常见的亏损原因之一。", "conds": [["投资期限", "==", "5-10年", true, false], ["风险偏好", "==", "保守型", true, false]], "priority": 16, "desc": "", "egg": null}, {"id": "FIN-EGG", "name": "SOLCAT 财富密码", "cf": 0.99, "level": "彩蛋模式", "diag": "SOLCAT 财富密码（隐藏）", "advice": "【隐藏规则】关键词输入「solcat财富密码」触发。秘籍：真正的财富，是让复利与时间站在你这边，也别忘记每月留一点钱给自己喜欢的事。", "conds": [["关键词", "contains", "solcat财富密码", true, false]], "priority": 99, "desc": "", "egg": "★ 你已解锁「SOLCAT 财富密码」：最好的投资，是投资自己的认知。"}];
+  var FACTS_CFG = {"multi": [{"key": "理财目标", "label": "理财目标（可多选）", "options": ["应急金", "子女教育", "养老储备", "买房首付", "保险保障", "债务清偿", "财富传承", "资产增值"]}, {"key": "投资经验", "label": "现有资产/投资经验（可多选）", "options": ["银行储蓄", "货币基金", "债券", "股票", "基金定投", "保险", "房产", "无投资经验"]}], "single": [{"key": "风险偏好", "label": "风险偏好", "options": ["保守型", "稳健型", "平衡型", "成长型", "进取型"]}, {"key": "家庭状况", "label": "家庭状况", "options": ["单身", "双职工无子女", "有子女", "上有老下有小", "退休"]}, {"key": "投资期限", "label": "投资期限", "options": ["1年内", "1-3年", "3-5年", "5-10年", "10年以上"]}, {"key": "收入区间", "label": "月收入区间", "options": ["月薪5千以下", "5千-1万", "1万-2万", "2万-5万", "5万以上"]}, {"key": "负债情况", "label": "负债情况", "options": ["无负债", "房贷", "车贷", "消费贷", "多笔负债"]}], "number": [{"key": "年龄", "label": "年龄（岁）", "min": 18, "max": 100}, {"key": "可投资金额", "label": "可投资金额（万元）", "min": 0, "max": 10000}], "text": [{"key": "关键词", "label": "特殊关键词（可选）", "placeholder": "有隐藏线索就填…"}], "demo": {"理财目标": ["养老储备", "应急金"], "投资经验": ["基金定投", "货币基金"], "风险偏好": "平衡型", "家庭状况": "有子女", "投资期限": "10年以上", "收入区间": "1万-2万", "负债情况": "房贷", "年龄": 35, "可投资金额": 50}};
+  var LEVEL_CF = {"进取型": 1.0, "债务优先": 1.0, "风险提示": 1.0, "平衡型": 1.0, "稳健型": 1.0, "保守型": 1.0, "彩蛋模式": 1.0};
+  var LEVEL_STYLE = {"进取型": "urgent", "债务优先": "mid", "风险提示": "mid", "平衡型": "mid", "稳健型": "low", "保守型": "low", "彩蛋模式": "egg"};
+  var kb = new EE.KnowledgeBase('个人理财规划专家系统', '资产配置 · 风险偏好 · 储蓄保险 · 养老规划 · 25+ 产生式规则');
+  kb.author = 'SOLCAT Expert Systems Lab';
+  RAW.forEach(function(d){
+    var conds = d.conds.map(function(c){ return EE.cond(c[0], c[1], c[2], {required:c[3]!==false, negate:!!c[4]}); });
+    var acts = [
+      EE.act('结论', d.diag, 1.0, 'assert'),
+      EE.act('结论:' + d.diag, d.diag, 1.0, 'assert'),
+      EE.act('路径', d.level, LEVEL_CF[d.level]||0.8, 'assert'),
+      EE.act('建议', d.advice, 1.0, 'recommend')
+    ];
+    if (d.egg) acts.push(EE.act('彩蛋', d.egg, 1.0, 'assert'));
+    kb.add(EE.rule(d.id, d.name, conds, acts, {cf:d.cf, priority:d.priority, desc:d.desc, tags:d.tags||[]}));
+  });
+  document.getElementById('ruleCount').textContent = kb.length;
+  console.log('%c  ____             _   _       _   _  SOLCAT EXPERT SYSTEMS LAB', 'color:#a78bfa;font-family:monospace');
+  console.log('%c[SOLCAT] 个人理财规划专家系统 · 规则 ' + kb.length + ' 条 · 引擎 v' + EE.version, 'color:#67e8f9');
+
+  // ---------- 动态表单 ----------
+  var form = document.getElementById('form');
+  var multiState = {};
+  function chip(group, val){
+    var b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=val;
+    b.onclick=function(){ b.classList.toggle('on'); if(!multiState[group]) multiState[group]=new Set();
+      if(b.classList.contains('on')) multiState[group].add(val); else multiState[group].delete(val); };
+    return b;
+  }
+  FACTS_CFG.multi.forEach(function(g){
+    var box=document.createElement('div'); box.className='group';
+    var lab=document.createElement('label'); lab.textContent=g.label; box.appendChild(lab);
+    var cs=document.createElement('div'); cs.className='chips';
+    g.options.forEach(function(v){ cs.appendChild(chip(g.key,v)); }); box.appendChild(cs); form.appendChild(box);
+  });
+  var singles=[];
+  FACTS_CFG.single.forEach(function(g){
+    var box=document.createElement('div'); box.className='group';
+    var lab=document.createElement('label'); lab.textContent=g.label; box.appendChild(lab);
+    var s=document.createElement('select'); s.dataset.key=g.key;
+    var o0=document.createElement('option'); o0.value=''; o0.textContent='-- 未选择 --'; s.appendChild(o0);
+    g.options.forEach(function(v){ var o=document.createElement('option'); o.value=v; o.textContent=v; s.appendChild(o); });
+    box.appendChild(s); singles.push(s); form.appendChild(box);
+  });
+  if(FACTS_CFG.number.length){
+    var rb=document.createElement('div'); rb.className='row';
+    FACTS_CFG.number.forEach(function(g){
+      var box=document.createElement('div'); box.className='group';
+      var lab=document.createElement('label'); lab.textContent=g.label; box.appendChild(lab);
+      var i=document.createElement('input'); i.type='number'; i.dataset.key=g.key;
+      i.placeholder='选填'; if(g.min!==undefined) i.min=g.min; if(g.max!==undefined) i.max=g.max;
+      box.appendChild(i); rb.appendChild(box);
+    });
+    form.appendChild(rb);
+  }
+  FACTS_CFG.text.forEach(function(g){
+    var box=document.createElement('div'); box.className='group';
+    var lab=document.createElement('label'); lab.textContent=g.label; box.appendChild(lab);
+    var i=document.createElement('input'); i.type='text'; i.dataset.key=g.key; i.placeholder=g.placeholder||'';
+    box.appendChild(i); form.appendChild(box);
+  });
+
+  function collect(){
+    var fs=[];
+    Object.keys(multiState).forEach(function(k){
+      var arr=Array.from(multiState[k]||[]);
+      if(arr.length) fs.push(new EE.Fact(k,arr));
+    });
+    singles.forEach(function(s){ if(s.value) fs.push(new EE.Fact(s.dataset.key, s.value)); });
+    form.querySelectorAll('input').forEach(function(i){
+      if(!i.value) return;
+      var v = i.type==='number' ? Number(i.value) : i.value;
+      fs.push(new EE.Fact(i.dataset.key, v));
+    });
+    return fs;
+  }
+  function clearForm(){
+    Object.keys(multiState).forEach(function(k){ multiState[k].clear(); });
+    form.querySelectorAll('.chip.on').forEach(function(b){ b.classList.remove('on'); });
+    singles.forEach(function(s){ s.value=''; });
+    form.querySelectorAll('input').forEach(function(i){ i.value=''; });
+    document.getElementById('backOut').textContent='';
+  }
+
+  // ---------- 渲染 ----------
+  var out=document.getElementById('out');
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function pct(cf){ return (Math.max(0,Math.min(1,cf))*100).toFixed(1)+'%'; }
+  function levelClass(l){ return LEVEL_STYLE[l]||'low'; }
+  function render(eng,wm){
+    var prim=wm.get('结论'), lvl=wm.get('路径'), egg=wm.get('彩蛋');
+    var cands=[]; wm.forEach(function(f,k){ if(k.indexOf('结论:')===0) cands.push({name:k.slice(3),cf:f.cf}); });
+    cands.sort(function(a,b){return b.cf-a.cf;});
+    var adv=eng.advice(wm);
+    var steps=eng.explanation.steps;
+    var h='';
+    if(egg){
+      h+='<div class="primary" style="border-color:#d69bff;background:linear-gradient(135deg,rgba(200,110,255,.2),rgba(90,180,255,.12))">'
+        +'<div class="tag">★ HIDDEN EASTER EGG ★</div><div class="pct">'+pct(prim?prim.cf:1)+'</div>'
+        +'<div class="name">'+esc(egg.value)+'</div><div class="bar"><i data-w="'+pct(prim?prim.cf:1)+'"></i></div></div>';
+    } else if(prim){
+      h+='<div class="primary"><div class="tag">规划结论</div><div class="pct">'+pct(prim.cf)+'</div>'
+        +'<div class="name">'+esc(prim.value)+'</div><div class="bar"><i data-w="'+pct(prim.cf)+'"></i></div>'
+        +(lvl?'<div class="level '+levelClass(lvl.value)+'">◆ '+esc(lvl.value)+'</div>':'')+'</div>';
+    }
+    if(cands.length>1){
+      h+='<h3 class="sec">候选结论（MYCIN 置信度）</h3><div class="cand">';
+      cands.forEach(function(c){ h+='<div class="item"><div class="top"><b>'+esc(c.name)+'</b><span>'+pct(c.cf)+'</span></div>'
+        +'<div class="bar"><i data-w="'+pct(c.cf)+'"></i></div></div>'; });
+      h+='</div>';
+    }
+    if(adv.length){
+      h+='<h3 class="sec">资产配置与风险提示</h3><ul class="advice">';
+      adv.forEach(function(a){ h+='<li>'+esc(a.text)+'<em>置信度 '+pct(a.cf)+'</em></li>'; });
+      h+='</ul>';
+    }
+    h+='<h3 class="sec">推理轨迹时间线</h3><div class="timeline">';
+    steps.forEach(function(s){ h+='<div class="tl '+esc(s.kind)+'"><span class="k">'+esc(s.kind)+'</span>'+esc(s.message)+'</div>'; });
+    h+='</div>';
+    out.innerHTML=h;
+    requestAnimationFrame(function(){ out.querySelectorAll('.bar > i').forEach(function(i){ i.style.width=i.dataset.w||i.style.width; }); });
+  }
+
+  document.getElementById('run').onclick=function(){
+    var fs=collect();
+    if(!fs.length){ out.innerHTML='<div class="empty"><span class="big">◇</span>请先勾选或输入至少一项事实。</div>'; return; }
+    var eng=new EE.InferenceEngine(kb,{strategy:'priority'});
+    var wm=eng.forward(fs);
+    render(eng,wm);
+    if(wm.has('彩蛋')) unlockDev(true);
+    out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  document.getElementById('reset').onclick=function(){ clearForm(); out.innerHTML='<div class="empty"><span class="big">◇</span>等待输入事实后开始推理…</div>'; };
+  document.getElementById('demo').onclick=function(){
+    clearForm(); var d=FACTS_CFG.demo;
+    Object.keys(d).forEach(function(k){
+      var v=d[k];
+      if(Array.isArray(v)){ if(!multiState[k]) multiState[k]=new Set(); v.forEach(function(x){ multiState[k].add(x); }); }
+      else { var el=form.querySelector('[data-key="'+k+'"]'); if(el) el.value=v; }
+    });
+    form.querySelectorAll('.chip').forEach(function(b){ var k=b.parentNode.parentNode.querySelector('label').textContent;
+      var cfg=FACTS_CFG.multi.filter(function(g){return g.label===k;})[0];
+      if(cfg && multiState[cfg.key] && multiState[cfg.key].has(b.textContent)) b.classList.add('on'); });
+    toast('示例已载入');
+  };
+
+  // ---------- 反向链 ----------
+  var goalSel=document.getElementById('goal');
+  RAW.forEach(function(d){ var o=document.createElement('option'); o.value=d.diag; o.textContent=d.name+' → '+d.diag; goalSel.appendChild(o); });
+  document.getElementById('back').onclick=function(){
+    var g=goalSel.value; var node=document.getElementById('backOut');
+    if(!g){ node.textContent='请先选择一个目标结论。'; return; }
+    var fs=collect(); var eng=new EE.InferenceEngine(kb,{strategy:'priority'});
+    var r=eng.backward('结论:'+g, fs);
+    var cf=r.wm.has('结论:'+g)?r.wm.get('结论:'+g).cf:0;
+    node.innerHTML='目标「'+esc(g)+'」'+(r.proved?'<b style="color:var(--accent)"> 可证明</b>':'<b style="color:#ff9c9c"> 当前事实不足</b>')
+      +'　置信度 '+pct(cf)+'<br><span style="opacity:.7">'+esc(eng.explanation.timeline().slice(-4).join(' / '))+'</span>';
+  };
+
+  // ---------- 知识库浏览 ----------
+  var rulebox=document.getElementById('rulebox'), rulesExpanded=false;
+  function renderRules(){
+    var h='';
+    RAW.forEach(function(d){
+      var cond=d.conds.map(function(c){ return c[0]+' '+c[1]+' '+JSON.stringify(c[2]); }).join(' AND ');
+      h+='<div class="ruleline"><div class="rh"><b>'+esc(d.id)+' '+esc(d.name)+'</b><span class="cf">CF '+d.cf.toFixed(2)+' · '+esc(d.level)+'</span></div>'
+        +'<div class="cond">IF '+esc(rulesExpanded?cond:cond.slice(0,72)+(cond.length>72?' …':''))+'<br>THEN '+esc(d.diag)+'</div></div>';
+    });
+    rulebox.innerHTML=h;
+  }
+  renderRules();
+  document.getElementById('toggleRules').onclick=function(){
+    rulesExpanded=!rulesExpanded; renderRules();
+    this.textContent=rulesExpanded?'收起全部规则':'展开全部规则';
+  };
+
+  // ---------- 彩蛋 / 开发者模式 ----------
+  function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+    clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2600); }
+  var devUnlocked=false;
+  function unlockDev(silent){
+    if(devUnlocked) return; devUnlocked=true;
+    document.body.classList.add('devon');
+    console.log('%c  ____             _   _       _   _  SOLCAT EXPERT SYSTEMS LAB','color:#d69bff;font-family:monospace');
+    console.log('%c[SOLCAT] 开发者模式已解锁 — 秘籍 ↑↑↓↓←→←→BA','color:#d69bff;font-weight:bold');
+    var box=document.getElementById('devRules'); var h='';
+    RAW.forEach(function(d){ h+='<div class="ruleline"><b>'+esc(d.id)+'</b> '+esc(d.name)
+      +' · CF='+d.cf.toFixed(2)+' · '+esc(d.level)+'<br>IF '+esc(d.conds.map(function(c){return c[0]+' '+c[1]+' '+JSON.stringify(c[2]);}).join(' AND '))
+      +'<br>THEN '+esc(d.diag)+'</div>'; });
+    box.innerHTML=h;
+    if(!silent) toast('🔧 开发者模式已解锁');
+  }
+  var K=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  var pos=0;
+  document.addEventListener('keydown',function(e){
+    var k=e.key.length===1?e.key.toLowerCase():e.key;
+    if(k===K[pos]){ pos++; if(pos===K.length){ pos=0; unlockDev(false); } }
+    else pos=(k===K[0])?1:0;
+  });
+})();
+</script>
+</body>
+</html>
