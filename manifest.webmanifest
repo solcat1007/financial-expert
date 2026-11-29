@@ -1,0 +1,12 @@
+{
+  "name": "个人理财规划专家系统",
+  "short_name": "理财规划专家",
+  "description": "资产配置 · 风险偏好 · 储蓄保险 · 养老规划 · 25+ 产生式规则",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06191a",
+  "theme_color": "#5ee6a8",
+  "lang": "zh-CN",
+  "icons": []
+}
